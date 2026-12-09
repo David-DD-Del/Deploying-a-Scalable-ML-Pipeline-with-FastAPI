@@ -37,12 +37,12 @@ cat_features = [
 # TODO: use the process_data function provided to process the data.
 X_train, y_train, encoder, lb = process_data(
     # your code here
-    # use the train dataset 
+    # use the train dataset
     # use training=True
     # do not need to pass encoder and lb as input
-    X=train, 
-    categorical_features=cat_features, 
-    label="salary", 
+    X=train,
+    categorical_features=cat_features,
+    label="salary",
     training=True
     )
 
@@ -67,7 +67,7 @@ save_model(encoder, encoder_path)
 # load the model
 model = load_model(
     model_path
-) 
+)
 
 # TODO: use the inference function to run the model inferences on the test dataset.
 preds = inference(model, X_test)
@@ -85,13 +85,13 @@ for col in cat_features:
         p, r, fb = performance_on_categorical_slice(
             # your code here
             # use test, col and slicevalue as part of the input
-            data=test, 
-            column_name=col, 
-            slice_value=slicevalue, 
-            categorical_features=cat_features, 
-            label="salary", 
-            encoder=encoder, 
-            lb=lb, 
+            data=test,
+            column_name=col,
+            slice_value=slicevalue,
+            categorical_features=cat_features,
+            label="salary",
+            encoder=encoder,
+            lb=lb,
             model=model
         )
         with open("slice_output.txt", "a") as f:
